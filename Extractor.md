@@ -1,10 +1,8 @@
-# Extractor
-
-## Description
+# Description
 The extractor is the first step in the ETL process, responsible for pulling data from a source, such as a database, CSV or JSON file, API, or web service. 
 
 
-## Requirements 
+# Requirements 
 1. An extractor should be implemented in a generic way, allowing it to be reused for different types of ETL processes. For example, an
 extractor for a CSV file could be used to extract data from any CSV file, regardless of its content. 
 1. Each extractor<T> should be interchangeable for any other extractor<T>. This allows you application to swap extractors as compile time or runtime making your ETL more flexible.
@@ -14,9 +12,9 @@ extractor for a CSV file could be used to extract data from any CSV file, regard
 processing. For example, a JSON extractor might read a file of JSON and deserialize it into a list of objects, which would then be passed to the transformer for further processing.
 
 
-## ExtractAsync Method
+# ExtractAsync Method
 
-#### Overloads
+## Overloads
 
 | Method | Description |
 |--------|-------------|
@@ -26,17 +24,17 @@ processing. For example, a JSON extractor might read a file of JSON and deserial
 | `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data from the source asynchronously with progress reporting and cancellation support |
 
 
-#### ExtractAsync\<TSource\>
+## ExtractAsync\<TSource\>
 Extracts data from the source by enumerating it asynchronously.
 
-##### Parameters
+### Parameters
 none
 
-##### Returns
+### Returns
 `IAsyncEnumerable<TSource>>` 
  An asynchronous stream of items of type TSource, representing the extracted data.
 
- #### Applies to
+### Applies to
  | Version |
  |---------|
  | 1.0 |
