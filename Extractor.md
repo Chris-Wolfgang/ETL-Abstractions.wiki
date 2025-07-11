@@ -12,26 +12,28 @@ extractor for a CSV file could be used to extract data from any CSV file, regard
 processing. For example, a JSON extractor might read a file of JSON and deserialize it into a list of objects, which would then be passed to the transformer for further processing.
 
 
-# ExtractAsync Method
+# Interfaces
 
-## Overloads
+## IExtractAsync
+
+### Type Parameters
+TSource The type of elements being returned. This represents your source data.
+
+### Methods
 
 | Method | Description |
 |--------|-------------|
 | `ExtractAsync()` | Extracts data from the source asynchronously |
-| `ExtractAsync(CancellationToken cancellationToken)` | Extracts data from the source asynchronously with cancellation support |
-| `ExtractAsync(IProgress<TProgress> progress)` | Extracts data from the source asynchronously with progress reporting |
-| `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data from the source asynchronously with progress reporting and cancellation support |
 
 
-## ExtractAsync\<TSource\>
+### ExtractAsync\<TSource\>
 Extracts data from the source by enumerating it asynchronously.
 
 ### Parameters
 none
 
 ### Returns
-`IAsyncEnumerable<TSource>>` 
+`IAsyncEnumerable<TSource>` 
  An asynchronous stream of items of type TSource, representing the extracted data.
 
 ### Applies to
@@ -40,65 +42,167 @@ none
  | 1.0 |
 
     
-### Interfaces
+## IExtractWithCancellationAsync
 
-### IExtractAsync\<TOut\>
-- `Task<IEnumerable<TOut>> ExtractAsync();`
+### Type Parameters
+TSource The type of elements being returned. This represents your source data.
 
----
+### Methods
 
-### IExtractWithCancellationAsync\<TOut\>
-- `Task<IEnumerable<TOut>> ExtractAsync(CancellationToken cancellationToken);`
-
----
-
-### IExtractWithProgressAsync\<TOut, TProgress\>
-- `Task<IEnumerable<TOut>> ExtractAsync(IProgress<TProgress> progress);`
-
----
-
-### IExtractWithProgressAndCancellationAsync\<TOut, TProgress\>
-- `Task<IEnumerable<TOut>> ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken);`
-
----
-
-### ITransformAsync\<TIn, TOut\>
-- `Task<IEnumerable<TOut>> TransformAsync(IEnumerable<TIn> input);`
-
----
-
-### ITransformWithCancellationAsync\<TIn, TOut\>
-- `Task<IEnumerable<TOut>> TransformAsync(IEnumerable<TIn> input, CancellationToken cancellationToken);`
-
----
-
-### ITransformWithProgressAsync\<TIn, TOut, TProgress\>
-- `Task<IEnumerable<TOut>> TransformAsync(IEnumerable<TIn> input, IProgress<TProgress> progress);`
-
----
-
-### ITransformWithProgressAndCancellationAsync\<TIn, TOut, TProgress\>
-- `Task<IEnumerable<TOut>> TransformAsync(IEnumerable<TIn> input, IProgress<TProgress> progress, CancellationToken cancellationToken);`
-
----
-
-### ILoadAsync\<TIn\>
-- `Task LoadAsync(IEnumerable<TIn> input);`
-
----
-
-### ILoadWithCancellationAsync\<TIn\>
-- `Task LoadAsync(IEnumerable<TIn> input, CancellationToken cancellationToken);`
-
----
-
-### ILoadWithProgressAsync\<TIn, TProgress\>
-- `Task LoadAsync(IEnumerable<TIn> input, IProgress<TProgress> progress);`
-
----
-
-### ILoadWithProgressAndCancellationAsync\<TIn, TProgress\>
-- `Task LoadAsync(IEnumerable<TIn> input, IProgress<TProgress> progress, CancellationToken cancellationToken);`
+| Method | Description |
+|--------|-------------|
+| `ExtractAsync(CancellationToken cancellationToken)` | Extracts data from the source asynchronously with the ability to cancel |
 
 
-***
+### ExtractAsync\<TSource\>
+Extracts data from the source by enumerating it asynchronously.
+
+### Parameters
+`cancellationToken` CancellationToken The token to monitor for cancellation requests.
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+### Applies to
+ | Version |
+ |---------|
+ | 1.0 |
+
+    
+
+## IExtractWithProgressAsync\<TSource, TProgress\>
+
+### Type Parameters
+TSource The type of elements being returned. This represents your source data.
+
+TProgress The type of object being used to report progress
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| `ExtractAsync(IProgress<TProgress> progress)` | Extracts data from the source asynchronously reporting progress |
+
+
+### ExtractAsync\<TSource\>
+Extracts data from the source by enumerating it asynchronously.
+
+### Parameters
+`progress` IProgress<TProgress> A object that will be used to report the current progress of the extractor
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+### Applies to
+ | Version |
+ |---------|
+ | 1.0 |
+
+    
+## IExtractWithProgressAndCancellationAsync\<TSource, TProgress\>
+
+### Type Parameters
+TSource The type of elements being returned. This represents your source data.
+
+TProgress The type of object being used to report progress
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data from the source asynchronously reporting progress with the ability to cancel |
+
+
+### ExtractAsync\<TSource\>
+Extracts data from the source by enumerating it asynchronously.
+
+### Parameters
+`progress` IProgress<TProgress> A object that will be used to report the current progress of the extractor
+
+`cancellationToken` CancellationToken The token to monitor for cancellation requests.
+
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+### Applies to
+ | Version |
+ |---------|
+ | 1.0 |
+
+
+# Base Classes
+
+## ExtractorBase
+
+### Definition
+Provides an abstract base class that implements `IExtractAsync`, `IExtractWithCancellationAsync`, `IExtractWithProgressAsync`, and `IExtractWithProgressAndCancellationAsync` with basic functionality allowing for quickly building user defined extractors
+
+
+### Type Parameters
+TSource The type of elements being returned. This represents your source data.
+
+TProgress The type of object being used to report progress
+
+
+### Constructors
+| Method | Description |
+|--------|-------------|
+|ExtractorBase()|Initializes a new instance of the class
+
+### Methods
+
+| Method | Description |
+|--------|-------------|
+| `ExtractAsync()` | Extracts data from the source asynchronously |
+| `ExtractAsync(CancellationToken cancellationToken)` | Extracts data from the source asynchronously with the ability to cancel |
+| `ExtractAsync(IProgress<TProgress> progress)` | Extracts data from the source asynchronously reporting progress |
+| `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data from the source asynchronously reporting progress with the ability to cancel |
+
+
+### ExtractAsync()
+Extracts data from the source by enumerating it asynchronously.
+
+### Parameters
+none
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+
+### ExtractAsync(CancellationToken cancellationToken)
+
+Extracts data from the source by enumerating it asynchronously with the ability to cancel.
+
+### Parameters
+`cancellationToken` CancellationToken The token to monitor for cancellation requests.
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+
+## ExtractAsync(IProgress<TProgress> progress)
+
+Extracts data from the source by enumerating it asynchronously periodically reporting progress.
+
+### Parameters
+`progress` IProgress<TProgress> An object that will be used to report the current progress of the extractor
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+    
+## ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)
+
+### Parameters
+`progress` IProgress<TProgress> An object that will be used to report the current progress of the extractor
+
+`cancellationToken` CancellationToken The token to monitor for cancellation requests.
+
+### Returns
+`IAsyncEnumerable<TSource>` An asynchronous stream of items of type TSource, representing the extracted data.
+
+### Applies to
+ | Version |
+ |---------|
+ | 1.0 |
