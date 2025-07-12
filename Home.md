@@ -1,3 +1,5 @@
+# Wolfgang.Etl.Abstractions
+
 This package contains interfaces and base classes for building ETLs using a specific design pattern
 
 The ETL design pattern is a common approach in data processing that involves three main stages:
