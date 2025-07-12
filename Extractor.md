@@ -3,9 +3,13 @@ The extractor is the first step in the ETL process, responsible for pulling data
 
 
 ## Requirements 
-1. An extractor should be implemented in a generic way, allowing it to be reused for different types of ETL processes. For example, an
-extractor for a CSV file could be used to extract data from any CSV file, regardless of its content. 
-1. Each `extractor<T>` should be interchangeable for any other `extractor<T>`. This allows your application to swap extractors as compile time or runtime making your ETL more flexible.
+1. An extractor should be implemented in a generic way, allowing it to 
+   be reused for different types of ETL processes. For example, an
+   extractor for a CSV file could be used to extract data from any CSV file, 
+   regardless of its content. 
+1. Each `extractor<T>` should be interchangeable for any other `extractor<T>`. 
+   This allows your application to swap extractors at compile time or runtime 
+   making your ETL more flexible.
 1. An extractor is responsible for handling any exceptions that 
    may occur during the extraction process, including but not limited 
    to network issues, data format errors, such as incomplete files, 
@@ -228,7 +232,7 @@ The maximum number of items to be extracted before exiting and reporting complet
 #### Default Value
 [`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items extracted.
 
->That if you are trying to extract a large number of items, you are limited to 
+>If you are trying to extract a large number of items, you are limited to 
 the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
 to extract more than this number of items, you will need to implement your own logic 
 to handle this.
@@ -273,15 +277,17 @@ which is useful for testing or when only a subset of data is needed.
 [`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The number of items to skip.
 
 #### Default Value
+0
+
 [`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items extracted.
 
->That if you are trying to extract a large number of items, you are limited to 
+>If you are trying to extract a large number of items, you are limited to 
 the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
 to extract more than this number of items, you will need to implement your own logic 
 to handle this.
 
 #### Exceptions
-[`ArgumentOutOfRangeException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception) Thrown when the assigned value is less than 1.
+[`ArgumentOutOfRangeException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception) Thrown when the assigned value is less than 0.
 
 #### Applies to
 | Version |
@@ -295,12 +301,12 @@ to handle this.
 
 | Method | Description |
 |--------|-------------|
-| `TProgress CreateProgressReport()` | (abstract) Creates a progress report object of type TProgress to be used for reporting progress |
+| `CreateProgressReport()` | (abstract) Creates a progress report object of type TProgress to be used for reporting progress |
 | `ExtractAsync()` | Extracts data from the source asynchronously |
 | `ExtractAsync(CancellationToken cancellationToken)` | Extracts data from the source asynchronously with the ability to cancel |
 | `ExtractAsync(IProgress<TProgress> progress)` | Extracts data from the source asynchronously reporting progress |
 | `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data from the source asynchronously reporting progress with the ability to cancel |
-| `IAsyncEnumerable<TSource> ExtractWorkerAsync(CancellationToken token)`| (abstract) The worker method that performs the actual extraction of data asynchronously. This method should be implemented by derived classes to provide the specific extraction logic.
+| `ExtractWorkerAsync(CancellationToken token)`| (abstract) The worker method that performs the actual extraction of data asynchronously. This method should be implemented by derived classes to provide the specific extraction logic.
 
 
 
