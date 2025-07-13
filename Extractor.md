@@ -7,9 +7,19 @@ The extractor is the first step in the ETL process, responsible for pulling data
    be reused for different types of ETL processes. For example, an
    extractor for a CSV file could be used to extract data from any CSV file, 
    regardless of its content. 
-1. Each `extractor<T>` should be interchangeable for any other `extractor<T>`. 
+   ```csharp
+   // JsonExtractor should be able to retrieve Foo and Bar
+   var loader1 = new JsonExtractor<Foo>();`
+   var loader2 = new JsonExtractor<Bar>();`
+    ```
+1. Each `Extractor<T>` should be interchangeable for any other `Extractor<T>`. 
    This allows your application to swap extractors at compile time or runtime 
    making your ETL more flexible.
+   ```csharp
+    // jsonExtractor and csvExtractor should be interchangble
+    var jsonExtractor = new JsonExtractor<MyDataType>();
+    var csvExtractor = new CsvExtractor<MyDataType>();
+    ```
 1. An extractor is responsible for handling any exceptions that 
    may occur during the extraction process, including but not limited 
    to network issues, data format errors, such as incomplete files, 
