@@ -27,6 +27,11 @@ The process uses a pull method rather than a push method to move data through th
 The process starts when the ETL orchestrator calls the `LoadAsyc` method of the `loader` class. 
 The `loader` will start enumerating through the list of items passed into its `LoadAsync` method.
 This will intern trigger the `TransformAsync` method of the `transformer` class to enumerate its list of items. This will process each item 
-and yield the transformed results. The process of transformation will also trigger the `ExtractAsync` method of the `extractor` class,
+and yield the transformed results. The process of transformation will also trigger the `ExtractAsync` method of the `transformer` class,
 which will retrieve the necessary data from the source.
 
+
+## See Also
+- [Extractor](Extractor.md)
+- [Transformer](Transformer.md)
+- [Loader](Loader.md)
