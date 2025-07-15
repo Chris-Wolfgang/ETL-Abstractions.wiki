@@ -224,7 +224,7 @@ transformers. This abstract class only requires that you implment two methods
 The current number of items that have been transformed. This property is updated as items are transformed and can be used to report progress.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The current number of items that have been transformed.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The current number of items that have been transformed.
 
 #### Default Value
 0 
@@ -242,13 +242,13 @@ The current number of items that have been transformed. This property is updated
 The maximum number of items to be transformed before exiting and reporting complete. This property can be used to limit the number of items transformed, which is useful for testing or when only a subset of data is needed.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The maximum number of items to been transform.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The maximum number of items to been transform.
 
 #### Default Value
-[`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items transformed.
+[`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items transformed.
 
 >If you are trying to transform a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
+the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
 to transform more than this number of items, you will need to implement your own logic 
 to handle this.
 
@@ -289,15 +289,15 @@ This property can be used to limit the number of items transformed,
 which is useful for testing or when only a subset of data is needed.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The number of items to skip.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The number of items to skip.
 
 #### Default Value
 0 
 
-[`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items transformed.
+[`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items transformed.
 
 >If you are trying to transform a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
+the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
 to transform more than this number of items, you will need to implement your own logic 
 to handle this.
 

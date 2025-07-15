@@ -219,7 +219,7 @@ requires that you implment two methods
 The current number of items that have been extracted. This property is updated as items are extracted and can be used to report progress.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The current number of items that have been extracted.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The current number of items that have been extracted.
 
 #### Default Value
 0 
@@ -237,13 +237,13 @@ The current number of items that have been extracted. This property is updated a
 The maximum number of items to be extracted before exiting and reporting complete. This property can be used to limit the number of items extracted, which is useful for testing or when only a subset of data is needed.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The maximum number of items to been extract.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The maximum number of items to been extract.
 
 #### Default Value
-[`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items extracted.
+[`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items extracted.
 
 >If you are trying to extract a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
+the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
 to extract more than this number of items, you will need to implement your own logic 
 to handle this.
 
@@ -284,15 +284,15 @@ This property can be used to limit the number of items extracted,
 which is useful for testing or when only a subset of data is needed.
 
 #### Property Value
-[`long`](https://learn.microsoft.com/en-us/dotnet/api/system.int64) The number of items to skip.
+[`int`](https://learn.microsoft.com/en-us/dotnet/api/system.int32) The number of items to skip.
 
 #### Default Value
 0
 
-[`long.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int64.maxvalue) This means that by default there is no limit on the number of items extracted.
+[`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items extracted.
 
 >If you are trying to extract a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 9,223,372,036,854,775,807. If you need 
+the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
 to extract more than this number of items, you will need to implement your own logic 
 to handle this.
 
