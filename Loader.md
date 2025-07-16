@@ -275,7 +275,7 @@ The maximum number of items to be loaded before exiting and reporting complete. 
 [`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items loaded.
 
 >If you are trying to loader a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
+the maximum value of a 32-bit integer, which is 2,147,483,647. If you need 
 to loader more than this number of items, you will need to implement your own logic 
 to handle this.
 
@@ -324,7 +324,7 @@ which is useful for testing or when only a subset of data is needed.
 [`int.MaxValue`](https://learn.microsoft.com/en-us/dotnet/api/system.int32.maxvalue) This means that by default there is no limit on the number of items loaded.
 
 >If you are trying to loader a large number of items, you are limited to 
-the maximum value of a 64-bit integer, which is 2,147,483,647. If you need 
+the maximum value of a 32-bit integer, which is 2,147,483,647. If you need 
 to loader more than this number of items, you will need to implement your own logic 
 to handle this.
 
