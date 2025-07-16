@@ -66,7 +66,7 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
     
 ## ILoadWithCancellationAsync
@@ -97,7 +97,7 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
     
 
@@ -131,7 +131,7 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 
@@ -166,7 +166,7 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
     
@@ -202,7 +202,7 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 
@@ -262,7 +262,7 @@ The current number of items that have been loaded. This property is updated as i
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### MaximumItemCount
@@ -285,7 +285,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### ReportingInterval
@@ -307,7 +307,7 @@ frequency of updates in a UI.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### SkipItemCount
@@ -334,7 +334,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 
@@ -420,4 +420,4 @@ A task that represents the asynchronous operation. The task will complete when a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |

@@ -71,7 +71,7 @@ Transforms data from the source format to the destination format by enumerating 
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
     
 ## ITransformWithCancellationAsync
@@ -104,7 +104,7 @@ Transforms data from the source format to the destination format by enumerating 
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
     
 
@@ -139,7 +139,7 @@ Transforms data from the source format to the destination format by enumerating 
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
     
 ## ITransformWithProgressAndCancellationAsync\<TSource, TDestination, TProgress\>
@@ -176,7 +176,7 @@ Transforms data from the source format to the destination format by enumerating 
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
 
 # Base Classes
@@ -235,7 +235,7 @@ The current number of items that have been transformed. This property is updated
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### MaximumItemCount
@@ -258,7 +258,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### ReportingInterval
@@ -280,7 +280,7 @@ frequency of updates in a UI.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### SkipItemCount
@@ -307,7 +307,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 
@@ -386,4 +386,4 @@ Transforms data from the source format to the destination format by enumerating 
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |

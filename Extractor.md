@@ -85,7 +85,7 @@ none
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
     
 ## IExtractWithCancellationAsync
@@ -112,7 +112,7 @@ Extracts data from the source by enumerating it asynchronously.
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
     
 
@@ -142,7 +142,7 @@ Extracts data from the source by enumerating it asynchronously.
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
     
 ## IExtractWithProgressAndCancellationAsync\<TSource, TProgress\>
@@ -174,7 +174,7 @@ Extracts data from the source by enumerating it asynchronously.
 #### Applies to
  | Version |
  |---------|
- | 1.0 |
+ | 0.4.0 |
 
 
 # Base Classes
@@ -230,7 +230,7 @@ The current number of items that have been extracted. This property is updated a
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### MaximumItemCount
@@ -253,7 +253,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### ReportingInterval
@@ -275,7 +275,7 @@ frequency of updates in a UI.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 ### SkipItemCount
@@ -302,7 +302,7 @@ to handle this.
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
 
 
 
@@ -373,4 +373,4 @@ Extracts data from the source by enumerating it asynchronously periodically repo
 #### Applies to
 | Version |
 |---------|
-| 1.0 |
+| 0.4.0 |
