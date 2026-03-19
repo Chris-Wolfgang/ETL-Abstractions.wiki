@@ -1,37 +1,77 @@
-# Wolfgang.Etl.Abstractions
+# Wolfgang.Etl Framework
 
-This package contains interfaces and base classes for building ETLs using a specific design pattern
+This wiki is the comprehensive guide for building ETL pipelines using the Wolfgang.Etl packages. Whether you are creating a new extractor, loader, or transformer from scratch, or wiring them together into a complete pipeline, you will find everything you need here.
 
-The ETL design pattern is a common approach in data processing that involves three main stages:
-- **Extract**: Retrieving data from one of various sources.
-- **Transform**: Processing and transforming the extracted data into a desired format.
-- **Load**: Storing the transformed data into a target system.
+## What is this framework?
 
-The abstractions in this package provide a way to define and implement these stages 
-in a flexible and reusable manner. Each stage can be implemented with or without 
-support for cancellation and progress reporting, allowing for greater control 
-over the ETL process.
+The ETL design pattern involves three stages:
+- **Extract** -- Retrieve data from a source (file, database, API, message queue)
+- **Transform** -- Convert data from the source format to the destination format
+- **Load** -- Write data to the destination
 
+This framework provides abstract base classes and interfaces that let you build each stage independently. The stages are wired together using `IAsyncEnumerable<T>`, creating a lazy, pull-based pipeline where items flow one at a time without buffering the entire dataset in memory.
 
-To build an ETL using this package, you would typically need to create 4 to 5 classes:
-- One class for each of the three stages: Extract, Transform, and Load.
-- One class* representing the source data.
-- One class* representing the target data.
-- One class that acts as the ETL orchestrator, coordinating the execution of the three stages.
-*Note if you are moving data from one location without transforming you may be able to use one class to represent the source and target data
+## How the pipeline works
 
-The design uses lazy loading and lazy evaluation to ensure that data is processed only when needed.
-This allows for efficient memory usage and can handle large datasets without loading everything into memory at once.
+The pipeline uses a **pull model**. The loader drives execution:
 
-The process uses a pull method rather than a push method to move data through the pipeline.
-The process starts when the ETL orchestrator calls the `LoadAsyc` method of the `loader` class. 
-The `loader` will start enumerating through the list of items passed into its `LoadAsync` method.
-This will intern trigger the `TransformAsync` method of the `transformer` class to enumerate its list of items. This will process each item 
-and yield the transformed results. The process of transformation will also trigger the `ExtractAsync` method of the `transformer` class,
-which will retrieve the necessary data from the source.
+```
+await loader.LoadAsync(transformer.TransformAsync(extractor.ExtractAsync()));
+```
 
+1. The loader calls `LoadAsync`, which starts enumerating items
+2. Each pull triggers the transformer to yield the next transformed item
+3. Each transformer pull triggers the extractor to read and yield the next source item
 
-## See Also
-- [Extractor](Extractor.md)
-- [Transformer](Transformer.md)
-- [Loader](Loader.md)
+No intermediate collections. Memory usage stays constant regardless of dataset size.
+
+## What you need to build an ETL
+
+| Component | Class Count | Description |
+|-----------|-------------|-------------|
+| Source type | 1 | A class/record representing the raw data |
+| Destination type | 1 | A class/record representing the target data |
+| Extractor | 1 | Reads source data and yields `IAsyncEnumerable<TSource>` |
+| Transformer | 0-N | Converts `TSource` to `TDestination` (optional if types match) |
+| Loader | 1 | Consumes `IAsyncEnumerable<TDestination>` and writes to the target |
+
+> If you are moving data without transforming it, the source and destination types can be the same, and you can skip the transformer entirely.
+
+## Packages
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `Wolfgang.Etl.Abstractions` | 0.10.2 | Base classes and interfaces for building ETL components |
+| `Wolfgang.Etl.TestKit` | 0.5.0 | Test doubles (`TestExtractor`, `TestLoader`, `TestTransformer`) |
+| `Wolfgang.Etl.TestKit.Xunit` | 0.5.0 | Contract test base classes for xUnit |
+| `Wolfgang.Etl.Json` | 0.1.0 | JSON, JSONL, and multi-stream JSON extractors and loaders |
+
+## Guides
+
+Start here if you are building a new ETL library or component:
+
+- **[Building an Extractor](Building-an-Extractor)** -- step-by-step guide using `JsonLineExtractor` as a real example
+- **[Building a Loader](Building-a-Loader)** -- step-by-step guide using `JsonLineLoader` as a real example
+- **[Building a Complete ETL](Building-a-Complete-ETL)** -- wiring extractor, transformer, and loader into a pipeline
+- **[TestKit](TestKit)** -- contract test base classes, test doubles, and the timer injection pattern
+
+## API Reference
+
+Detailed interface and base class documentation:
+
+- **[Extractor](Extractor)** -- `IExtractAsync`, `ExtractorBase<TSource, TProgress>`
+- **[Transformer](Transformer)** -- `ITransformAsync`, `TransformerBase<TSource, TDestination, TProgress>`
+- **[Loader](Loader)** -- `ILoadAsync`, `LoaderBase<TDestination, TProgress>`
+
+## Built-in capabilities
+
+Every extractor, transformer, and loader built on the base classes gets these features for free:
+
+| Feature | Description |
+|---------|-------------|
+| **Cancellation** | Pass a `CancellationToken` to any async method |
+| **Progress reporting** | Pass an `IProgress<TProgress>` to receive periodic callbacks |
+| **Skip items** | Set `SkipItemCount` to skip the first N items |
+| **Limit items** | Set `MaximumItemCount` to stop after N items |
+| **Async streaming** | Items flow one at a time via `IAsyncEnumerable<T>` |
+| **Interchangeability** | Any extractor can replace any other extractor of the same `TSource` |
